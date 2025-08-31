@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Portfolio website showcasing projects, publications, certificates, and contact information." />
+  <meta property="og:title" content="Your Name — Portfolio" />
+  <meta property="og:description" content="Portfolio website showcasing projects, publications, certificates, and contact information." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/preview.png" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel:#0f172a;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --accent:#0ea5e9;
+      --accent-2:#22c55e;
+      --ring: 0 0 0 3px rgba(14,165,233,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0b1220,#0a101a 60%,#070c16);color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(8px);background:rgba(11,18,32,0.7);border-bottom:1px solid rgba(148,163,184,.15);z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+    .nav a{color:var(--text);opacity:.9}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#60a5fa)}
+    .links{display:flex;gap:18px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:10px 16px;border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.03)}
+    .btn:hover{border-color:rgba(148,163,184,.45);text-decoration:none}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#60a5fa);border:none;color:#001018;font-weight:700}
+    .btn.small{padding:8px 12px;font-size:14px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:40px 0}
+    .panel{background:radial-gradient(1200px 200px at 0 -50px,rgba(14,165,233,.15),transparent 60%),
+                     linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+           border:1px solid rgba(148,163,184,.15);border-radius:var(--radius);padding:24px}
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .kpi .card{border:1px solid rgba(148,163,184,.15);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
+    h1{font-size:44px;line-height:1.1;margin:8px 0}
+    h2{font-size:28px;margin:6px 0 14px}
+    p{color:var(--muted)}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.25);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{position:relative;border:1px solid rgba(148,163,184,.15);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden}
+    .card:hover{transform:translateY(-2px);transition:.2s}
+    .card .thumb{aspect-ratio:16/9;background:#0f172a;display:block}
+    .card .body{padding:16px}
+    .label{display:inline-block;font-size:12px;color:#cbd5e1;border:1px solid rgba(148,163,184,.25);padding:4px 8px;border-radius:999px}
+    .pubs li,.certs li{margin:8px 0}
+    .section{padding:28px 0}
+    .subtle{font-size:13px;color:#a9b6c6}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    footer{padding:24px 0;border-top:1px solid rgba(148,163,184,.12);color:#a9b6c6}
+    .flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .hidden-visually{position:absolute;clip:rect(1px,1px,1px,1px);padding:0;border:0;height:1px;width:1px;overflow:hidden}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+    }
+    /* Accent focus ring */
+    :focus-visible{outline: none;box-shadow: var(--ring)}
+  </style>
+  <script>
+    // Simple theme toggle with localStorage
+    (function(){
+      const saved = localStorage.getItem('pref-theme');
+      if(saved === 'light'){
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('--panel','#ffffff');
+        document.documentElement.style.setProperty('--text','#0f172a');
+        document.documentElement.style.setProperty('--muted','#475569');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="hidden-visually" href="#main">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <a href="#home" class="brand-name" style="font-size:18px">Your Name</a>
+      </div>
+      <nav class="links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="btn small" type="button" aria-pressed="false">Toggle theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="panel">
+        <span class="tag">Open to opportunities • Dhaka, BD</span>
+        <h1>Hi, I'm <span style="color:var(--accent)">Your Name</span> — a civil engineer & ML enthusiast.</h1>
+        <p>
+          Brief one‑liner about you (what you do, your stack, your interests). Keep it concise.
+        </p>
+        <div class="flex" style="margin-top:12px">
+          <a class="btn primary" href="#projects">View my work</a>
+          <a class="btn" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="docs/YourName_CV.pdf" target="_blank" rel="noopener">CV</a>
+        </div>
+        <div class="kpi">
+          <div class="card"><div class="subtle">Projects</div><div style="font-size:22px;font-weight:700">12+</div></div>
+          <div class="card"><div class="subtle">Publications</div><div style="font-size:22px;font-weight:700">3</div></div>
+          <div class="card"><div class="subtle">Certificates</div><div style="font-size:22px;font-weight:700">15+</div></div>
+        </div>
+      </div>
+      <div class="panel" aria-label="Profile photo">
+        <img src="assets/profile.jpg" alt="Portrait of Your Name" style="width:100%;border-radius:12px;border:1px solid rgba(148,163,184,.2)" />
+        <p class="subtle" style="margin-top:10px">Tip: replace <code>assets/profile.jpg</code> with your photo.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Featured Projects</h2>
+      <p class="subtle">Add your highlight projects here. Duplicate a card to add more.</p>
+      <div class="grid">
+        <!-- Project Card 1 -->
+        <article class="card">
+          <img class="thumb" src="assets/projects/gaea.jpg" alt="Screenshot of Gaea soil classification app" />
+          <div class="body">
+            <div class="flex" style="justify-content:space-between">
+              <span class="label">Flutter • Python</span>
+              <a href="https://github.com/yourusername/gaea" target="_blank" rel="noopener" aria-label="Open project on GitHub">↗</a>
+            </div>
+            <h3 style="margin:10px 0 6px">Gaea — Soil Classification App</h3>
+            <p class="subtle">Brown‑themed mobile app that classifies soils using USCS/AASHTO/USDA with a Python backend microservice.</p>
+            <div class="flex" style="margin-top:10px">
+              <a class="btn small" href="https://yourusername.github.io/gaea" target="_blank" rel="noopener">Live Demo</a>
+              <a class="btn small" href="assets/projects/gaea_poster.pdf" target="_blank" rel="noopener">Poster</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project Card 2 -->
+        <article class="card">
+          <img class="thumb" src="assets/projects/traffic-ev.jpg" alt="Plot from EV traffic GHG analysis" />
+          <div class="body">
+            <div class="flex" style="justify-content:space-between">
+              <span class="label">Data • ML • EV</span>
+              <a href="https://github.com/yourusername/dhaka-ev-traffic" target="_blank" rel="noopener">↗</a>
+            </div>
+            <h3 style="margin:10px 0 6px">EV Impact on Dhaka Intersection</h3>
+            <p class="subtle">Analyzed 5‑min interval traffic & emissions, modeling EV adoption scenarios (25–100%) and GHG reductions.</p>
+          </div>
+        </article>
+        <!-- Project Card 3 -->
+        <article class="card">
+          <img class="thumb" src="assets/projects/school-bldg.jpg" alt="3D render of a school building" />
+          <div class="body">
+            <div class="flex" style="justify-content:space-between">
+              <span class="label">Design • BIM</span>
+              <a href="https://github.com/yourusername/school-building" target="_blank" rel="noopener">↗</a>
+            </div>
+            <h3 style="margin:10px 0 6px">6‑Storey School Building</h3>
+            <p class="subtle">Concept to BoQ: drawings, earthwork estimation, BNBC references, and tender docs for a Bangladesh site.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS & CERTIFICATES -->
+    <section class="section two-col" id="publications">
+      <div>
+        <h2>Publications</h2>
+        <ul class="pubs">
+          <li><strong>Title of Paper 1</strong> — Journal/Conf, 2025. <a href="#">PDF</a> · <a href="#">DOI</a></li>
+          <li><strong>Paper 2</strong> — Workshop, 2024. <a href="#">PDF</a></li>
+          <li><strong>Paper 3</strong> — Preprint, 2023. <a href="#">arXiv</a></li>
+        </ul>
+      </div>
+      <div id="certificates">
+        <h2>Certificates</h2>
+        <ul class="certs">
+          <li>AutoCAD — BUET, 2022 (<a href="assets/certificates/autocad.pdf" target="_blank" rel="noopener">view</a>)</li>
+          <li>Machine Learning — Coursera, 2024 (<a href="assets/certificates/ml.pdf" target="_blank" rel="noopener">view</a>)</li>
+          <li>Transportation Modeling — 2025</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="panel">
+        <p>
+          Replace this paragraph with a short bio: your current role (e.g., BUET CE student), the problems you like to work on (e.g., transportation + AI), and a sentence about what you’re seeking (internships, research, freelance).
+        </p>
+        <ul class="subtle">
+          <li>💡 Interests: Geotech, Transportation ML, Environmental analytics</li>
+          <li>🛠 Tools: Python, Flutter, MATLAB, AutoCAD, SUMO, QGIS</li>
+          <li>🌏 Location: Dhaka, Bangladesh</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p class="subtle">The fastest way to reach me is email. I’m open to collaboration and opportunities.</p>
+      <div class="flex">
+        <a class="btn" href="mailto:you@example.com">Email</a>
+        <a class="btn" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=YOURID" target="_blank" rel="noopener">Google Scholar</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="flex" style="justify-content:space-between">
+        <div>© <span id="y"></span> Your Name</div>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const btn = document.getElementById('themeToggle');
+    btn?.addEventListener('click', () => {
+      const isLight = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() === '#f8fafc';
+      if(isLight){
+        // Switch to dark
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--panel');
+        document.documentElement.style.removeProperty('--text');
+        document.documentElement.style.removeProperty('--muted');
+        localStorage.setItem('pref-theme','dark');
+      } else {
+        // Switch to light
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('--panel','#ffffff');
+        document.documentElement.style.setProperty('--text','#0f172a');
+        document.documentElement.style.setProperty('--muted','#475569');
+        localStorage.setItem('pref-theme','light');
+      }
+    });
+  </script>
+
+  <!-- Structured data (optional; helps SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Name",
+    "url": "https://yourusername.github.io/",
+    "sameAs": [
+      "https://github.com/yourusername",
+      "https://www.linkedin.com/in/yourusername"
+    ],
+    "jobTitle": "Civil Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "BUET"
+    }
+  }
+  </script>
+</body>
+</html>
